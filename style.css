@@ -1,0 +1,104 @@
+ .navbar-brand {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 10px;
+    }
+    .icons i {
+      font-size: 18px;
+      margin-left: 18px;
+      cursor: pointer;
+    }
+
+
+    /* banner */
+
+.banner {
+    background-image: url('https://t4.ftcdn.net/jpg/03/72/21/29/360_F_372212921_l0wtrUbGY168QTCIRHp1W02ug8CVuWSV.jpg'); /* yahan apni image link lagao */
+    background-size: cover;
+    background-position: center;
+    padding: 300px 100px; /* banner ki height */
+}
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+    text-align: center;
+    margin-top: 30px;
+  }
+}
+/* banner end */
+
+
+/* card */
+
+body {
+  background-color: #f8f9fa;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  color: #ff69b4;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+.card-img-top {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  height: 300px;
+  object-fit: cover;
+}
+
+.card-title {
+  color: #333;
+  font-weight: bold;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.card-footer h5 {
+  color: #ff4500;
+  font-weight: bold;
+}
+
+/* card end */
+
+
+.banner {
+    background-image: url('https://t4.ftcdn.net/jpg/03/72/21/29/360_F_372212921_l0wtrUbGY168QTCIRHp1W02ug8CVuWSV.jpg'); /* yahan apni image link lagao */
+    background-size: cover;
+    background-position: center;
+    padding: 300px 100px; /* banner ki height */
+}
+.about{
+  background-color: #555;
+  color: #f8f9fa;
+  margin: 19px;
+  padding: 20px;
+}
+.contact{
+  background-color: aquamarine;
+  margin: 19px;
+  padding: 20px;
+}
+.ahref{
+  text-decoration: none;
+}
