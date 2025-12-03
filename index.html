@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>E Commerce App</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 
 <body>
@@ -32,54 +33,26 @@
             <div class="collapse navbar-collapse order-2 order-lg-1" id="navbarNav">
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link" href="#">HOME</a></li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button">
-                            SKIN CARE
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" data-brand="Vaseline">Vaseline</a></li>
-                            <li><a class="dropdown-item" data-brand="Nivea">Nivea</a></li>
-                            <li><a class="dropdown-item" data-brand="CeraVe">CeraVe</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button">
-                            HAIR CARE
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" data-brand="Patene" >Patene</a></li>
-                            <li><a class="dropdown-item" data-brand="loreal" >loreal</a></li>
-                            <li><a class="dropdown-item" data-brand="Dove">Dove</a></li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle"data-bs-toggle="dropdown" role="button">
-                            MAKE UP
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" data-brand="Maybelline">Maybelline</a></li>
-                            <li><a class="dropdown-item" data-brand="loreal">loreal</a></li>
-                            <li><a class="dropdown-item" data-brand="MAC">MAC</a></li>
-                        </ul>
-                    </li>
-
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button">
-                            NAIL CARE
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" data-brand="OPI">OPI</a></li>
-                            <li><a class="dropdown-item" data-brand="Sallyhansen">Sally Hansen</a></li>
-                            <li><a class="dropdown-item" data-brand="Revlon">Revlon</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item"><a class="nav-link" href="#aboutus">ABOUT US</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contactus">CONTACT US</a></li>
+                    <!-- SELECTION -->
+                    <form class="d-flex me-5" role="search">
+                        <select onchange="productChange()" id="productMenu" class="form-select me-2"
+                            aria-label="Default select example">
+                            <option selected>Select Product</option>
+                            <option value="skincare">skin care</option>
+                            <option value="haircare">hair care</option>
+                            <option value="makeup">make up</option>
+                            <option value="nailcare">Nail Care</option>
+                        </select>
+                        <select id="brandMenu" class="form-select me-2" aria-label="Default select example">
+                            <option selected>Select Brand</option>
+                        </select>
+                        <button onclick="filterProduct()" class="btn btn-outline-success" type="button">
+                            Search
+                        </button>
+                    </form>
+
                 </ul>
             </div>
 
@@ -100,7 +73,7 @@
     <!-- heading 1 -->
     <center>
         <div>
-            <h1>Products</h1>
+            <h1 id="pp1">Products</h1>
         </div>
         <center />
 

@@ -11,7 +11,7 @@ var beautyProducts = {
       lipBalm: {
         name: "Vaseline Lip Balm",
         price: 350,
-        src: "https://www.lemon8-app.com/seo/image?item_id=7460591603200115246&index=0&sign=7df9d3b9d73ca4693b096748fc28a1da",
+        src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLs_nmcwR-_iRW7hx2fP8aaKW-6aOet_mwuRXVh21_G42HelDInxc62hkHExF7QT9ZZzA&usqp=CAU",
         vol: 100,
         description: "Vaseline Lip Balm – Keeps your lips soft, smooth, and hydrated all day. Say goodbye to dryness and chapping!"
       },
@@ -376,10 +376,16 @@ var beautyProducts = {
 var allProducts = document.getElementById("allProducts");
 for (var category in beautyProducts) {
   var categoryBrands = beautyProducts[category];
+  // allProducts.innerHTML += `
+      
+      
+      
+  //     `;
+      
   for (var brand in categoryBrands) {
     var brandItems = categoryBrands[brand];
     allProducts.innerHTML += `
-      <h1 style="margin-top: 5px; font-weight: bold;">${category.toUpperCase()}</h1>
+    <h1 style="margin-top: 5px; font-weight: bold;">${category.toUpperCase()}</h1>
       <h2 style="margin-top: 5px; font-weight: bold;">${brand.toUpperCase()}</h2>
 
       <div class="row">
@@ -387,16 +393,15 @@ for (var category in beautyProducts) {
 
     for (var product in brandItems) {
       var item = brandItems[product];
-      var productLink = `./product.html?category=${category}&brand=${brand}&product=${encodeURIComponent(product)}`;
       allProducts.innerHTML += `
-        <div class="col-md-3 mb-4">
+        <div class="col-md-3 mb-4 g-4">
           <div class="card h-100">
             <img src="${item.src}" class="card-img-top" alt="${item.name}">
             <div class="card-body d-flex flex-column">
               <h5 class="card-title">${item.name}</h5>
               <p class="card-text">${item.description}</p>
               <p><b>Price:</b> Rs. ${item.price}</p>
-              <a href="${productLink}" class="btn btn-primary mt-auto">Buy Now</a>
+              <a class="btn btn-success mt-auto">Buy Now</a>
             </div>
           </div>
         </div>
@@ -404,7 +409,82 @@ for (var category in beautyProducts) {
     }
     allProducts.innerHTML += `</div>`;
   }
-
-
-
 }
+function productChange() {
+  brandMenu.innerHTML = `<option value="">Select Brand</option>`;
+
+  let selectedCategory = productMenu.value;
+
+  if (!selectedCategory) return;
+
+  console.log(beautyProducts[selectedCategory]);
+
+  for (let brand in beautyProducts[selectedCategory]) {
+    brandMenu.innerHTML += `
+      <option value="${brand}">${brand.toUpperCase()}</option>
+    `;
+  }
+}
+function filterProduct() {
+  allProducts.innerHTML = "";
+
+  var selectedCategory = productMenu.value;
+  var selectedBrand = brandMenu.value;
+
+  if (!selectedCategory || !selectedBrand) return;
+
+  let productList = beautyProducts[selectedCategory][selectedBrand];
+
+  for (let product in productList) {
+    let item = productList[product];
+
+    allProducts.innerHTML += `
+      <div class="col-md-3 mb-4 g-4">
+        <div class="card h-100">
+          <img src="${item.src}" class="card-img-top" alt="${item.name}">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">${item.name}</h5>
+            <p class="card-text">${item.description}</p>
+            <p><b>Price:</b> Rs. ${item.price}</p>
+            <a class="btn btn-success mt-auto">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  allProducts.innerHTML += `
+  <div class="col btnCol">
+        <button onclick="viewAll()" class="btn allBtn btn-outline-success" type="button">
+                View All Products
+              </button>
+               </div>
+  `;
+}
+function viewAll() {
+  allProducts.innerHTML = "";
+
+  for (let category in beautyProducts) {
+    for (let brand in beautyProducts[category]) {
+      let products = beautyProducts[category][brand];
+
+      for (let productName in products) {
+        let item = products[productName];
+
+        allProducts.innerHTML += `
+        <div class="col-md-3 mb-4 g-4">
+          <div class="card h-100">
+            <img src="${item.src}" class="card-img-top" alt="${item.name}">
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">${item.name}</h5>
+              <p class="card-text">${item.description}</p>
+              <p><b>Price:</b> Rs. ${item.price}</p>
+              <a class="btn btn-success mt-auto">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      `;
+      }
+    }
+  }
+}
+

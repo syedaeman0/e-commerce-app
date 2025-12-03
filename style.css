@@ -13,7 +13,10 @@
       margin-left: 18px;
       cursor: pointer;
     }
-
+#productMenu{
+  padding-left: 12px;
+  padding-right: 30px;
+}
 
     /* banner */
 
@@ -41,8 +44,8 @@ body {
   font-family: Arial, sans-serif;
 }
 
-h1 {
-  color: #ff69b4;
+#pp1 {
+  color: #5E2C07;
 }
 
 .card {
